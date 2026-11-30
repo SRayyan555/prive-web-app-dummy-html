@@ -260,6 +260,58 @@
 
     /* ---------- dashboard ---------- */
     .fo-panel{border:1px solid var(--border);border-radius:16px;background:var(--side);padding:20px;display:flex;flex-direction:column;min-height:0}
+    /* Introductions panel beside Collaboration (Live & Upcoming): "Introduce me to ..." requests, scrolls inside */
+    .in-list{list-style:none;margin:0;padding:0 0 64px} /* bottom room so the last item clears the + button */
+    .in-fab{position:absolute;right:20px;bottom:20px;z-index:2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+      background:var(--pv-burgundy,#6b2b2b);color:#fff;box-shadow:0 6px 16px rgba(60,20,20,.28);cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .in-fab:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(60,20,20,.32)}
+    .in-fab:focus-visible{outline:2px solid #C9A14A;outline-offset:3px}
+    /* Ask box: small square-ish card floating above the + button */
+    .in-ask{position:absolute;right:20px;bottom:84px;z-index:3;width:min(320px,calc(100% - 40px));padding:18px 24px;border-radius:16px;background:#fff;
+      border:1px solid var(--pv-line,#efe5dc);box-shadow:0 14px 36px rgba(40,20,10,.18);display:flex;flex-direction:column;gap:10px;animation:inPop .18s ease-out}
+    .in-ask[hidden]{display:none}
+    @keyframes inPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+    .in-ask-x{position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--pv-ink,#2c2e29);cursor:pointer}
+    .in-ask-x:hover{background:#f6efe7}
+    .in-ask-q{padding-right:28px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--pv-ink,#2c2e29)}
+    .in-ask textarea{width:100%;resize:none;border:1px solid var(--pv-line,#efe5dc);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;
+      line-height:1.45;color:var(--pv-ink,#2c2e29);background:#fdfbf8;outline:none}
+    .in-ask textarea:focus{border-color:#c7a978;background:#fff}
+    .in-ask-f{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .in-ask-n{font-size:12px;color:var(--pv-muted-2,#9a958c)}
+    .in-ask-send{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:var(--pv-burgundy,#6b2b2b);
+      color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+    .in-ask-send:disabled{opacity:.4;cursor:default}
+    .in-item{padding:16px 0;border-bottom:1px solid var(--pv-line,#efe5dc)}
+    .in-item:first-child{padding-top:4px}
+    .in-item:last-child{border-bottom:0}
+    .in-top{display:flex;align-items:center;gap:12px}
+    .in-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:#fff;background:var(--av,#6b2b2b);position:relative;overflow:hidden}
+    .in-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .in-nm{flex:1;min-width:0;font-size:16px;color:var(--pv-ink,#2c2e29);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .in-dt{flex:none;font-size:13px;color:var(--pv-muted-2,#9a958c)}
+    .in-req{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--pv-ink,#2c2e29)}
+    .in-req b{font-weight:600;font-style:italic}
+    .in-cm{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--pv-muted-2,#9a958c);
+      padding:4px 8px;margin-left:-8px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+    .in-cm:hover,.in-cm.on{background:#f6efe7;color:var(--pv-ink,#2c2e29)}
+    /* Comments under a request: thread (if any) + add-comment box */
+    .in-thread{margin-top:10px;padding-left:14px;border-left:2px solid var(--pv-line,#efe5dc)}
+    .in-thread[hidden],.in-cs[hidden]{display:none}
+    .in-cs{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:12px}
+    .in-c{display:flex;gap:10px}
+    .in-av.sm{width:28px;height:28px;font-size:11px}
+    .in-c-b{min-width:0;flex:1}
+    .in-c-h{display:flex;align-items:baseline;gap:8px}
+    .in-c-h b{font-size:13px;font-weight:600;color:var(--pv-ink,#2c2e29)}
+    .in-c-h span{font-size:11.5px;color:var(--pv-muted-2,#9a958c)}
+    .in-c-b p{margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--pv-ink,#2c2e29);overflow-wrap:anywhere}
+    .in-cf{display:flex;align-items:center;gap:8px}
+    .in-cf input{flex:1;min-width:0;height:36px;padding:0 12px;border:1px solid var(--pv-line,#efe5dc);border-radius:999px;background:#fdfbf8;
+      font:inherit;font-size:13.5px;color:var(--pv-ink,#2c2e29);outline:none}
+    .in-cf input:focus{border-color:#c7a978;background:#fff}
+    .in-cf-send{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pv-burgundy,#6b2b2b);color:#fff;cursor:pointer;transition:opacity .2s}
+    .in-cf-send:disabled{opacity:.35;cursor:default}
     .fo-panel-h{display:flex;align-items:center;gap:10px;flex:none;margin-bottom:16px}
     .fo-panel-h h2{font-size:17px;font-weight:650;letter-spacing:-.015em;display:flex;align-items:center;gap:8px}
     .fo-panel-h h2 svg.i{width:18px;height:18px;color:var(--muted)}
@@ -371,6 +423,8 @@
     .fo-pc-tag.now::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ade80;animation:foPulse 1.6s ease-in-out infinite}
     .fo-strip-row>.fo-ev{flex:0 0 85%;scroll-snap-align:start}
     @media (min-width:640px){.fo-strip-row>.fo-ev{flex-basis:calc((100% - 16px)/2)}}
+    /* Practices runs full width on desktop: four cards in view per row */
+    @media (min-width:1024px){.fo-strip-row>.fo-ev{flex-basis:calc((100% - 48px)/4)}}
     .fo-strip-row:focus-visible{outline:2px solid #C9A14A;outline-offset:2px;border-radius:14px}
     .fo-soon{flex:1;display:grid;place-items:center;padding:40px 12px;text-align:center}
     .fo-soon .ic{width:56px;height:56px;border-radius:14px;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;color:var(--fg);margin:0 auto 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -2223,7 +2277,7 @@ function renderEvents(tab) {
     past: ["No past events", "Events you have attended will show up here."],
   };
 
-  // Live & Upcoming panel: two rows that scroll sideways, two cards in view at a time.
+  // Live & Upcoming panel: two rows that scroll sideways, four cards in view at a time on desktop (two on tablet).
   // Top row = live + upcoming (soonest first), bottom row = completed (most recent first)
   const strip = (key, title, items, empty) => `
     <div class="fo-strip">
@@ -2256,19 +2310,30 @@ function renderEvents(tab) {
   <div class="exec-dashboard ex-embed mt-3 md:mt-4">${exCollective(null, true)}</div>
   ${pvMorePill(list.length)}` : "";
 
-  // Split 50-50: events on the left, Collaboration (coming soon) on the right.
-  // Desktop: fills the screen height (or a fixed height under the CI card); only the events panel scrolls.
-  return `${ci}
-  <div ${withCI ? `id="lvPanels"` : ""} class="fo ${withCI ? "mt-4 md:mt-5 mb-20 md:mb-5 lg:shrink-0" : "mt-4 mb-20 md:my-5 lg:flex-1 lg:min-h-0"} grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] gap-4 md:gap-5 items-stretch">
-    <section aria-label="${TABS[tab].heading}" class="fo-panel min-h-[50dvh] lg:min-h-0">
+  const practices = (extra = "") => `
+    <section aria-label="${TABS[tab].heading}" class="fo-panel min-h-[50dvh] lg:min-h-0 ${extra}">
       <div class="fo-panel-h">
         <h2>${FI.date} ${TABS[tab].label}</h2>
       </div>
       <!-- Under the CI card the page itself scrolls, so this list must not be its own scroll box (its strips'
            -2px margins made it 2px scrollable, and a touchpad swipe got stuck in those 2px) -->
       <div class="flex-1 min-h-0 ${withCI ? "" : "lg:overflow-y-auto lg:-mr-2 lg:pr-2"}">${body}</div>
-    </section>
+    </section>`;
 
+  // Under the CI card: Collaboration on the left, Introductions (same size) on the right,
+  // and Practices full width below both, showing all the events.
+  if (withCI) return `${ci}
+  <div id="lvPanels" class="fo mt-4 md:mt-5 mb-20 md:mb-5 lg:shrink-0 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-5 items-stretch">
+    ${renderCollab(true)}
+    ${renderIntros()}
+    ${practices("lg:col-span-2")}
+  </div>`;
+
+  // Other tabs: split 50-50, events on the left, Collaboration on the right.
+  // Desktop: fills the screen height; only the events panel scrolls.
+  return `
+  <div class="fo mt-4 mb-20 md:my-5 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] gap-4 md:gap-5 items-stretch">
+    ${practices()}
     ${renderCollab()}
   </div>`;
 }
@@ -2303,6 +2368,19 @@ function pvWatchBelow() {
   setTimeout(pvUpdateMore, 400); // after the card's rise-in animation settles
 }
 document.getElementById("app").addEventListener("scroll", pvUpdateMore, { passive: true });
+// Collective intelligence page: the hamburger bar scrolls up with the page instead of staying pinned
+// (the FDC Limited navbar above it stays). The page scrolls inside #app (below the bars), so pull the bar up
+// by as much as the page has scrolled, up to its height, and keep it under the navbar; #app grows into the
+// freed space. Other pages keep it fixed.
+function navFollowScroll() {
+  const app = document.getElementById("app");
+  const sub = document.getElementById("subBar");
+  const on = !!document.getElementById("lvPanels") && !sub.classList.contains("hidden");
+  const y = on ? Math.min(app.scrollTop, sub.offsetHeight) : 0;
+  sub.style.marginTop = y ? `-${y}px` : "";
+}
+document.getElementById("app").addEventListener("scroll", navFollowScroll, { passive: true });
+window.addEventListener("resize", navFollowScroll);
 window.addEventListener("resize", pvUpdateMore);
 // Sideways carousels (event strips, Collaboration slides) are horizontal scroll boxes. On a touchpad, a slightly
 // diagonal swipe latches onto them and the up/down part is lost, so the page "won't scroll" over them.
@@ -2561,16 +2639,189 @@ function collabImgCard(c) {
   </article>`;
 }
 
-function renderCollab() {
+// Introductions (right of Collaboration on Live & Upcoming): members asking to be introduced to someone.
+// Dummy data: one object per request; comments = [name, photo, text, date]
+const RU = (g, n) => `https://randomuser.me/api/portraits/${g}/${n}.jpg`;
+const IN_ME = { name: "Rohan", img: RU("men", 75) }; // signed-in member (same photo as the account menu)
+const INTROS = [
+  { name: "Aarav Mehta", date: "28/11/2026", img: RU("men", 41), req: "A private equity manager focused on mid-market deals", comments: [
+    ["Kavya Reddy", RU("women", 21), "I know a partner at a mid-market fund in Mumbai, will connect you over email.", "28/11/2026"],
+    ["Vikram Shah", RU("men", 36), "Happy to intro you to a couple of folks from our last fundraise.", "29/11/2026"],
+  ] },
+  { name: "Priya Iyer", date: "27/11/2026", img: RU("women", 33), req: "Flutter developer for a 3-month contract", comments: [] },
+  { name: "Rohan Deshpande", date: "26/11/2026", img: RU("men", 52), req: "Fintech founder who raised a seed round", comments: [
+    ["Pooja Jain", RU("women", 29), "A friend just closed a seed round for a lending startup. Sharing your details with her.", "27/11/2026"],
+  ] },
+  { name: "Ananya Krishnan", date: "25/11/2026", img: RU("women", 57), req: "Head of procurement at a large FMCG company", comments: [] },
+  { name: "Vikram Malhotra", date: "24/11/2026", img: RU("men", 77), req: "Someone who has automated finance operations using AI", comments: [
+    ["Aman Verma", RU("men", 68), "Our supply chain team did something similar last year, happy to talk.", "24/11/2026"],
+    ["Rahul Menon", RU("men", 11), "Check with the AI session speaker from the last Privé event, he covered exactly this.", "25/11/2026"],
+    ["Kavya Reddy", RU("women", 21), "+1, I can make the intro to him.", "25/11/2026"],
+  ] },
+  { name: "Sneha Kulkarni", date: "22/11/2026", img: RU("women", 65), req: "Software engineer with 6+ years in payments", comments: [] },
+  { name: "Karthik Raghavan", date: "21/11/2026", img: RU("men", 85), req: "Family office investing in climate tech", comments: [
+    ["Rohit Bansal", RU("men", 57), "I will put you in touch with a family office in Pune that backs EV startups.", "22/11/2026"],
+  ] },
+  { name: "Meera Nair", date: "19/11/2026", img: RU("women", 79), req: "Brand strategist who has scaled a D2C label", comments: [] },
+].map((it, id) => ({ ...it, id }));
+const IN_COLORS = ["#6b2b2b", "#8a6d3b", "#3f5d4a", "#4a4e69", "#7a4b6b", "#2f5f6f"];
+const inInitials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
+const IN_MAX = 500; // max characters in a request or a comment
+const inToday = () => { const d = new Date(); return [d.getDate(), d.getMonth() + 1].map((n) => String(n).padStart(2, "0")).join("/") + "/" + d.getFullYear(); };
+// Photo over the initials; if the photo fails to load it's removed and the initials show
+const inAvatar = (name, img, cls = "in-av") =>
+  `<span class="${cls}" style="--av:${IN_COLORS[name.length % IN_COLORS.length]}" aria-hidden="true">${inInitials(name)}<img src="${img}" alt="" loading="lazy" onerror="this.remove()" /></span>`;
+const inComment = ([name, img, text, date]) => `
+            <li class="in-c">
+              ${inAvatar(name, img, "in-av sm")}
+              <div class="in-c-b">
+                <div class="in-c-h"><b>${esc(name)}</b><span>${date}</span></div>
+                <p>${esc(text)}</p>
+              </div>
+            </li>`;
+const introItem = (it) => `
+        <li class="in-item" data-in-id="${it.id}">
+          <div class="in-top">
+            ${inAvatar(it.name, it.img)}
+            <span class="in-nm">${esc(it.name)}</span>
+            <span class="in-dt">${it.date}</span>
+          </div>
+          <p class="in-req">Introduce me to <b>${esc(it.req)}</b></p>
+          <button type="button" class="in-cm" data-in-cm aria-expanded="false" aria-label="Comments (${it.comments.length})">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg>
+            <span data-in-cn>${it.comments.length}</span>
+          </button>
+          <!-- Comments: the thread (only when there are comments, no empty screen) + a box to add one -->
+          <div class="in-thread" data-in-thread hidden>
+            <ul class="in-cs" data-in-cs ${it.comments.length ? "" : "hidden"}>${it.comments.map(inComment).join("")}</ul>
+            <form class="in-cf" data-in-cf>
+              ${inAvatar(IN_ME.name, IN_ME.img, "in-av sm")}
+              <input type="text" data-in-cinput maxlength="${IN_MAX}" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off" />
+              <button type="submit" class="in-cf-send" data-in-csend disabled aria-label="Post comment">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+              </button>
+            </form>
+          </div>
+        </li>`;
+function renderIntros() {
   return `
-  <!-- Desktop: contain-size keeps the cards' height out of the row, so the row is sized by Practices alone and
-       both panels match; the cards scroll inside the panel when they're taller. -->
-  <section aria-label="Collaboration" class="fo-panel min-h-[50dvh] lg:min-h-0 lg:h-full lg:contain-size">
+  <section aria-label="Introductions" class="fo-panel h-[560px] relative">
+    <button type="button" class="in-fab" data-in-open aria-label="Ask for an introduction" aria-haspopup="dialog" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <!-- Ask box: small floating card above the + button -->
+    <form class="in-ask" data-in-ask role="dialog" aria-label="Ask for an introduction" hidden>
+      <button type="button" class="in-ask-x" data-in-close aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <label for="inAskText" class="in-ask-q">I would like my network to introduce me to</label>
+      <textarea id="inAskText" data-in-text maxlength="${IN_MAX}" rows="4" placeholder="e.g. A CFO who has led an IPO"></textarea>
+      <div class="in-ask-f">
+        <span class="in-ask-n" data-in-count>0/${IN_MAX}</span>
+        <button type="submit" class="in-ask-send" data-in-send disabled aria-label="Send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          Send
+        </button>
+      </div>
+    </form>
+    <div class="fo-panel-h">
+      <h2>${FI.people} Introductions</h2>
+    </div>
+    <div class="flex-1 min-h-0 overflow-y-auto -mr-2 pr-2" tabindex="0" aria-label="Introduction requests" data-in-scroll>
+      <ul class="in-list" data-in-list>
+        ${INTROS.map(introItem).join("")}
+      </ul>
+    </div>
+  </section>`;
+}
+// + opens the ask box, the cross closes it, Send adds the request to the top of the list (as the signed-in member)
+function inAskToggle(panel, open) {
+  const box = panel.querySelector("[data-in-ask]");
+  box.hidden = !open;
+  panel.querySelector("[data-in-open]").setAttribute("aria-expanded", String(open));
+  if (open) box.querySelector("[data-in-text]").focus();
+  else panel.querySelector("[data-in-open]").focus();
+}
+document.addEventListener("click", (ev) => {
+  const open = ev.target.closest("[data-in-open]");
+  if (open) { const p = open.closest("section"); inAskToggle(p, p.querySelector("[data-in-ask]").hidden); return; }
+  const close = ev.target.closest("[data-in-close]");
+  if (close) { inAskToggle(close.closest("section"), false); return; }
+  // Comment count: show / hide that request's comments and the add-comment box
+  const cm = ev.target.closest("[data-in-cm]");
+  if (cm) {
+    const th = cm.parentElement.querySelector("[data-in-thread]");
+    th.hidden = !th.hidden;
+    cm.setAttribute("aria-expanded", String(!th.hidden));
+    cm.classList.toggle("on", !th.hidden);
+    if (!th.hidden) th.querySelector("[data-in-cinput]").focus({ preventScroll: true });
+  }
+});
+document.addEventListener("input", (ev) => {
+  const c = ev.target.closest?.("[data-in-cinput]");
+  if (c) { c.form.querySelector("[data-in-csend]").disabled = !c.value.trim(); return; }
+  const t = ev.target.closest?.("[data-in-text]");
+  if (!t) return;
+  const box = t.closest("[data-in-ask]");
+  box.querySelector("[data-in-count]").textContent = `${t.value.length}/${IN_MAX}`;
+  box.querySelector("[data-in-send]").disabled = !t.value.trim();
+});
+document.addEventListener("submit", (ev) => {
+  // New comment: add to the thread (as the signed-in member) and bump the count
+  const cf = ev.target.closest?.("[data-in-cf]");
+  if (cf) {
+    ev.preventDefault();
+    const inp = cf.querySelector("[data-in-cinput]");
+    const text = inp.value.trim().slice(0, IN_MAX);
+    if (!text) return;
+    const li = cf.closest("[data-in-id]");
+    const it = INTROS.find((x) => x.id === +li.dataset.inId);
+    const c = [IN_ME.name, IN_ME.img, text, inToday()];
+    it.comments.push(c); // kept for re-renders
+    const cs = li.querySelector("[data-in-cs]");
+    cs.hidden = false;
+    cs.insertAdjacentHTML("beforeend", inComment(c));
+    li.querySelector("[data-in-cn]").textContent = it.comments.length;
+    li.querySelector("[data-in-cm]").setAttribute("aria-label", `Comments (${it.comments.length})`);
+    inp.value = "";
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    cf.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  const box = ev.target.closest?.("[data-in-ask]");
+  if (!box) return;
+  ev.preventDefault();
+  const t = box.querySelector("[data-in-text]");
+  const req = t.value.trim().slice(0, IN_MAX);
+  if (!req) return;
+  const item = { id: INTROS.length, name: IN_ME.name, img: IN_ME.img, date: inToday(), req, comments: [] };
+  INTROS.unshift(item); // kept for re-renders
+  const panel = box.closest("section");
+  panel.querySelector("[data-in-list]").insertAdjacentHTML("afterbegin", introItem(item));
+  panel.querySelector("[data-in-scroll]").scrollTop = 0;
+  t.value = "";
+  t.dispatchEvent(new Event("input", { bubbles: true }));
+  inAskToggle(panel, false);
+});
+// Ask box: Enter sends, Shift+Enter makes a new line, Esc closes
+document.addEventListener("keydown", (ev) => {
+  const t = ev.target.closest?.("[data-in-text]");
+  if (!t) return;
+  if (ev.key === "Escape") inAskToggle(t.closest("section"), false);
+  else if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); t.form.requestSubmit(); }
+});
+
+// short = true: fixed, shorter panel whose cards scroll inside it (top row on Live & Upcoming, beside the empty panel)
+function renderCollab(short = false) {
+  return `
+  <!-- Desktop (beside Practices): contain-size keeps the cards' height out of the row, so the row is sized by
+       Practices alone and both panels match; the cards scroll inside the panel when they're taller. -->
+  <section aria-label="Collaboration" class="fo-panel ${short ? "h-[560px]" : "min-h-[50dvh] lg:min-h-0 lg:h-full lg:contain-size"}">
     <div class="fo-panel-h">
       <h2>${FI.handshake} Collaboration</h2>
       <a href="#/collabs" class="pv-viewall" style="margin-left:auto">View all ${FI.arrow}</a>
     </div>
-    <div class="flex-1 min-h-0 lg:overflow-y-auto lg:-mr-2 lg:pr-2" tabindex="0" aria-label="Collaboration cards">
+    <div class="flex-1 min-h-0 ${short ? "overflow-y-auto -mr-2 pr-2" : "lg:overflow-y-auto lg:-mr-2 lg:pr-2"}" tabindex="0" aria-label="Collaboration cards">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${COLLAB.map(collabCard).join("")}</div>
     </div>
   </section>`;
@@ -5493,6 +5744,7 @@ function route() {
   if (page === "collabs") document.getElementById("crumb").textContent = "Collective Intelligence / Collaboration";
   if (page === "dashboard") document.getElementById("crumb").textContent = "Dashboard";
   app.scrollTop = 0;
+  navFollowScroll();
   if (page === "dashboard") exAfterRender();
   else exSyncNav(); // clears the navbar sector picker off non-dashboard pages
 }
