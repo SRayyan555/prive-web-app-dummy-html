@@ -150,6 +150,7 @@
     .fo-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
     .fo-in{max-width:760px;margin:0 auto;padding:24px 36px 96px;animation:foIn .45s var(--ease)}
     .fo-in.wide{max-width:900px}
+    .fo-in.full{max-width:none}
     @media (max-width:640px){.fo-in{padding:16px 16px 96px}}
     @keyframes foIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -575,6 +576,23 @@
     .fo-form{display:flex;flex-direction:column;gap:22px}
     .fo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
 
+    /* Manage Company: read-only view of the saved details (Edit switches to the form) */
+    .co-view{display:flex;flex-direction:column;gap:22px}
+    .co-view dt{font-size:12px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+    .co-view dd{font-size:14.5px;line-height:1.6;color:var(--fg);margin:0;white-space:pre-line}
+    .co-view dd.empty{color:var(--muted2);font-style:italic}
+    .co-view a{text-decoration:underline;text-underline-offset:3px}
+    .co-grid{display:grid;grid-template-columns:1fr;gap:22px}
+    @media (min-width:768px){.co-grid{grid-template-columns:1fr 1fr}}
+    @media (min-width:1200px){.co-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .co-q{display:flex;gap:10px;font-size:13.5px;font-weight:600;line-height:1.5;margin-bottom:6px}
+    .co-q+dd{padding-left:32px}
+    .co-sep{height:1px;background:var(--border)}
+    /* Questions: answer cards, two across on wide screens */
+    .co-qs{display:grid;grid-template-columns:1fr;gap:14px}
+    @media (min-width:1024px){.co-qs{grid-template-columns:1fr 1fr}}
+    .co-qs>div{border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+
     /* form controls */
     .fo-label{display:block;font-size:13px;font-weight:600;color:var(--fg);margin-bottom:7px}
     .fo-field{width:100%;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);padding:0 12px;font:inherit;font-size:14px;outline:none;transition:border-color .15s}
@@ -605,6 +623,19 @@
     .fo-table tbody tr:hover{background:var(--side)}
     .fo-x{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted2);transition:background .15s,color .15s}
     .fo-x:hover{background:color-mix(in srgb,#dc2626 8%,transparent);color:#dc2626}
+    .fo-x.more:hover,.fo-x.more[aria-expanded="true"]{background:var(--hover);color:var(--fg)}
+
+    /* Team Directory: row actions menu + remove confirmation */
+    .emp-menu{position:fixed;z-index:130;min-width:170px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.12);animation:foIn .18s var(--ease)}
+    .emp-menu button{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:550;color:#dc2626;text-align:left}
+    .emp-menu button:hover,.emp-menu button:focus-visible{background:color-mix(in srgb,#dc2626 8%,transparent);outline:none}
+    .emp-dlg{position:fixed;inset:0;z-index:140;background:rgba(20,18,15,.42)!important;display:grid;place-items:center;padding:16px}
+    .emp-dlg .box{width:100%;max-width:400px;background:var(--bg);border-radius:16px;padding:22px;box-shadow:var(--shadow);animation:foIn .2s var(--ease)}
+    .emp-dlg h2{font-size:17px;font-weight:650;margin:0 0 6px}
+    .emp-dlg p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+    .emp-dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+    .fo-b.danger{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+    .fo-b.danger:hover{background:#b91c1c!important}
     .fo-x svg{width:14px;height:14px}
 
     /* ---------- Onboarding form (from "Fill in"): soft tinted sidebar, solid indigo accent, a colour per step (no gradients) ---------- */
@@ -4270,6 +4301,7 @@ const FI = {
   history: `<svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>`,
   grid: `<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>`,
   chart: `<svg class="i" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg>`,
+  edit: `<svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
   clipboard: `<svg class="i" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>`,
 };
 
@@ -5031,7 +5063,7 @@ const teamActions = () => `
 function obStepTeam() {
   const t = ob.team;
   const remove = (i, name) => `
-    <button type="button" data-emp-remove="${i}" aria-label="Remove ${esc(name)}" title="Remove" class="fo-x">${FI.x}</button>`;
+    <button type="button" data-emp-menu="${i}" aria-label="More actions for ${esc(name)}" aria-haspopup="menu" aria-expanded="false" title="More" class="fo-x more">${FI.more}</button>`;
 
   if (!t.length) {
     return `
@@ -5065,7 +5097,7 @@ function obStepTeam() {
   <div class="hidden md:block fo-card" style="overflow-x:auto">
     <table class="fo-table">
       <thead>
-        <tr><th>Name</th><th>Designation</th><th>Mobile</th><th>Date of birth</th><th>Category</th><th style="width:48px"><span class="sr-only">Remove</span></th></tr>
+        <tr><th>Name</th><th>Designation</th><th>Mobile</th><th>Date of birth</th><th>Category</th><th style="width:48px"><span class="sr-only">Actions</span></th></tr>
       </thead>
       <tbody>
         ${t.map((e, i) => {
@@ -5201,13 +5233,87 @@ document.addEventListener("click", (ev) => {
     ob.teamView = "list"; ob.errors = {};
     return obRerender();
   }
-  const rm = ev.target.closest("[data-emp-remove]");
-  if (rm) {
-    const [gone] = ob.team.splice(Number(rm.dataset.empRemove), 1);
+  // 3-dot menu on a row: open / toggle
+  const more = ev.target.closest("[data-emp-menu]");
+  if (more) {
+    const i = Number(more.dataset.empMenu);
+    const wasOpen = empMenuFor === i && more.getAttribute("aria-expanded") === "true";
+    closeEmpMenu();
+    if (!wasOpen) openEmpMenu(more, i);
+    return;
+  }
+  // Menu > Remove: ask first
+  if (ev.target.closest("[data-emp-remove]")) {
+    const i = empMenuFor;
+    closeEmpMenu();
+    return openEmpConfirm(i);
+  }
+  if (ev.target.closest("[data-emp-confirm]")) {
+    const i = empConfirmFor;
+    closeEmpConfirm();
+    const [gone] = ob.team.splice(i, 1);
     obRerender();
     return toast(`${gone.first} ${gone.last} removed`);
   }
+  if (ev.target.closest("[data-emp-dlg-cancel]") || ev.target.classList.contains("emp-dlg")) return closeEmpConfirm();
+  if (!ev.target.closest(".emp-menu")) closeEmpMenu();
 });
+
+// Row actions menu: one floating menu, placed under the row's 3-dot button (outside the table so it isn't clipped)
+let empMenuFor = null;
+let empConfirmFor = null;
+function openEmpMenu(btn, i) {
+  const r = btn.getBoundingClientRect();
+  const m = document.createElement("div");
+  m.className = "fo emp-menu";
+  m.setAttribute("role", "menu");
+  m.innerHTML = `<button type="button" role="menuitem" data-emp-remove>
+    <svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>
+    Remove employee</button>`;
+  document.body.appendChild(m);
+  const below = r.bottom + 6 + m.offsetHeight < innerHeight;
+  m.style.top = `${below ? r.bottom + 6 : r.top - 6 - m.offsetHeight}px`;
+  m.style.left = `${Math.max(8, r.right - m.offsetWidth)}px`;
+  btn.setAttribute("aria-expanded", "true");
+  empMenuFor = i;
+  m.querySelector("button").focus();
+}
+function closeEmpMenu() {
+  document.querySelector(".emp-menu")?.remove();
+  document.querySelectorAll('[data-emp-menu][aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
+  empMenuFor = null;
+}
+function openEmpConfirm(i) {
+  const e = ob.team[i];
+  if (!e) return;
+  const name = `${e.first} ${e.last}`.trim() || "this person";
+  empConfirmFor = i;
+  const d = document.createElement("div");
+  d.className = "fo emp-dlg";
+  d.innerHTML = `
+    <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="empDlgT" aria-describedby="empDlgD">
+      <h2 id="empDlgT">Remove ${esc(name)}?</h2>
+      <p id="empDlgD">${esc(name)} will be removed from your Team Directory and won't be able to attend events on behalf of ${esc(ob.company.name || "your company")}.</p>
+      <div class="acts">
+        <button type="button" data-emp-dlg-cancel class="fo-b">Cancel</button>
+        <button type="button" data-emp-confirm class="fo-b danger">Remove</button>
+      </div>
+    </div>`;
+  document.body.appendChild(d);
+  d.querySelector("[data-emp-dlg-cancel]").focus();
+}
+function closeEmpConfirm() {
+  document.querySelector(".emp-dlg")?.remove();
+  empConfirmFor = null;
+}
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  if (document.querySelector(".emp-dlg")) closeEmpConfirm();
+  else closeEmpMenu();
+});
+// The menu is fixed in place, so close it when the page underneath scrolls or resizes
+document.addEventListener("scroll", (ev) => { if (!ev.target.closest?.(".emp-menu")) closeEmpMenu(); }, true);
+addEventListener("resize", closeEmpMenu);
 
 document.addEventListener("change", (ev) => {
   if (ev.target.matches('[data-ob="emp.category"]')) ev.target.classList.toggle("text-[#9A958C]", !ev.target.value);
@@ -5227,9 +5333,9 @@ const ob = {
   maxStep: 3, // for now every step is open: admins can move on without filling the current one
   // Dummy data for now (the company behind the Team Directory emails)
   company: {
-    name: "Sahyadri Polymers Pvt. Ltd.", url: "sahyadripolymers.in", logo: "", logoName: "",
+    name: "FDC Limited", url: "fdcindia.com", logo: "", logoName: "",
     nature: ["Manufacturing", "Distribution"],
-    offers: "Injection-moulded plastic components, PET preforms and industrial packaging for FMCG, pharma and automotive brands.",
+    offers: "Pharmaceutical formulations and APIs, including oral rehydration salts (Electral), anti-infectives, ophthalmics and nutraceuticals, for Indian and export markets.",
   },
   answers: [
     "FMCG, pharmaceuticals, automotive, food & beverage",
@@ -5530,6 +5636,82 @@ document.addEventListener("submit", (ev) => {
 /* ================= MANAGE COMPANY (admin, from the hamburger menu): company profile + Team Directory ================= */
 
 let companyTab = 0; // 0-2 company profile, 3 Team Directory
+let companyEditing = false; // tabs 0-2 open read-only; Edit switches to the form
+let companySnapshot = null; // the saved values, restored on Cancel
+
+// Read-only views of the saved company profile
+const coVal = (v) => (v && String(v).trim() ? `<dd>${esc(v)}</dd>` : `<dd class="empty">Not added yet</dd>`);
+
+function coViewCompany() {
+  const c = ob.company;
+  const href = c.url && !/^https?:\/\//i.test(c.url) ? `https://${c.url}` : c.url;
+  return `
+  <dl class="co-view">
+    <div class="co-grid c4">
+      <div><dt>Company name</dt>${coVal(c.name)}</div>
+      <div><dt>Company website</dt>${c.url ? `<dd><a href="${esc(href)}" target="_blank" rel="noopener">${esc(c.url)}</a></dd>` : coVal("")}</div>
+    <div>
+      <dt>Company logo</dt>
+      <dd>
+        <span style="width:56px;height:56px;border-radius:12px;border:1px solid var(--border);background:var(--side);display:grid;place-items:center;overflow:hidden;color:var(--muted2)">
+          ${c.logo ? `<img src="${c.logo}" alt="Company logo" style="width:100%;height:100%;object-fit:cover" />` : FI.building}
+        </span>
+      </dd>
+    </div>
+    <div>
+      <dt>Nature of business</dt>
+      ${c.nature.length ? `<dd style="display:flex;flex-wrap:wrap;gap:6px">${c.nature.map((n) => `<em class="fo-tag">${esc(n)}</em>`).join("")}</dd>` : coVal("")}
+    </div>
+    </div>
+    <div class="co-sep"></div>
+    <div><dt>Products or services your company offers</dt>${coVal(c.offers)}</div>
+  </dl>`;
+}
+
+function coViewQuestions() {
+  return `
+  <dl class="co-view co-qs">
+    ${QUESTIONS.map(([q], i) => `
+    <div>
+      <dt class="co-q" style="text-transform:none;letter-spacing:0;color:var(--fg)"><span class="fo-num">${i + 1}</span><span>${q}</span></dt>
+      ${coVal(ob.answers[i])}
+    </div>`).join("")}
+  </dl>`;
+}
+
+function coViewPartners() {
+  const p = ob.partner;
+  const side = (key) => {
+    const s = p[key];
+    const on = PARTNER_TYPES.filter((t) => s.checked[t.key]);
+    if (!on.length) return coVal("");
+    return `<dd style="display:flex;flex-direction:column;gap:8px">${on.map(({ key: k, extra }) => {
+      const more = extra && s[extra.field] ? (extra.field === "employees" ? `${esc(s[extra.field])} full-time employees` : esc(s[extra.field])) : "";
+      return `<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><em class="fo-tag">${FI.check}${esc(k)}</em>${more ? `<span style="color:var(--muted);font-size:13.5px">${more}</span>` : ""}</span>`;
+    }).join("")}</dd>`;
+  };
+  return `
+  <dl class="co-view">
+    <div><dt>Markets open to partnerships or collaboration</dt>${coVal(p.markets)}</div>
+    <div class="co-sep"></div>
+    <div class="co-grid">
+      <div><dt>Ideal partner · Product</dt>${side("product")}</div>
+      <div><dt>Ideal partner · Services</dt>${side("services")}</div>
+    </div>
+  </dl>`;
+}
+
+function companyStartEdit() {
+  companySnapshot = structuredClone({ company: ob.company, answers: ob.answers, partner: ob.partner });
+  companyEditing = true;
+  obRerender();
+}
+function companyStopEdit(revert) {
+  if (revert && companySnapshot) Object.assign(ob, companySnapshot);
+  companySnapshot = null;
+  companyEditing = false;
+  ob.errors = {};
+}
 const COMPANY_INTRO = [
   "The basics members see about your company.",
   "Who your company can reach, so we can match you with the right members.",
@@ -5542,7 +5724,8 @@ function renderCompany() {
   const c = ob.company;
   const tabs = ["Company Information", "Questions", "Partnerships & Collaboration", "Team Directory"];
   const adding = t === 3 && ob.teamView === "add";
-  const body = [obStepCompany, obStepQuestions, obStepPartners, obStepTeam][t]();
+  const viewing = t < 3 && !companyEditing;
+  const body = (viewing ? [coViewCompany, coViewQuestions, coViewPartners] : [obStepCompany, obStepQuestions, obStepPartners, obStepTeam])[t]();
 
   const navItem = (i) => `
     <button type="button" data-company-tab="${i}" aria-selected="${i === t}" class="fo-step ${i === t ? "on" : ""}" style="align-items:center">
@@ -5554,14 +5737,6 @@ function renderCompany() {
   return `
   <div class="fo fo-split">
     <aside class="fo-side">
-      <div class="fo-co">
-        <span class="fo-logo">${c.logo ? `<img src="${c.logo}" alt="" />` : esc(initials(c.name || "Company"))}</span>
-        <div style="min-width:0">
-          <div style="font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name || "Your company")}</div>
-          <div style="font-size:12px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.url || "")}</div>
-        </div>
-      </div>
-      ${c.nature.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;padding:10px 10px 0">${c.nature.map((n) => `<em class="fo-tag sm">${esc(n)}</em>`).join("")}</div>` : ""}
       <div class="fo-lbl">Company profile</div>
       ${[0, 1, 2].map(navItem).join("")}
       <div class="fo-lbl">Your team</div>
@@ -5569,7 +5744,7 @@ function renderCompany() {
     </aside>
 
     <div class="fo-scroll">
-      <div class="fo-in">
+      <div class="fo-in ${viewing || (t === 3 && !adding) ? "full" : ""}">
         <!-- Phones/tablets: company + section picker instead of the sidebar -->
         <div class="lg:hidden" style="margin-bottom:22px">
           <div class="fo-co" style="padding:0">
@@ -5591,17 +5766,19 @@ function renderCompany() {
             <h1 class="fo-h1">${tabs[t]}</h1>
             <p class="fo-sub">${COMPANY_INTRO[t]}</p>
           </div>
-          ${t === 3 ? teamActions() : ""}
+          ${t === 3 ? teamActions() : viewing ? `<button type="button" data-company-edit class="fo-b sm" style="align-self:center">${FI.edit} Edit</button>` : ""}
         </div>
         <div class="fo-hr"></div>
 
+        ${viewing ? body : `
         <form id="companyForm" novalidate class="fo-form">
           ${body}
           ${t < 3 ? `
           <div class="fo-foot" style="justify-content:flex-end">
+            <button type="button" data-company-cancel class="fo-b">Cancel</button>
             <button type="submit" class="fo-b pri">${FI.check} Save changes</button>
           </div>` : ""}
-        </form>`}
+        </form>`}`}
       </div>
     </div>
   </div>`;
@@ -5616,8 +5793,11 @@ document.addEventListener("click", (ev) => {
     if (location.hash === "#/onboarding") route();
     return;
   }
+  if (ev.target.closest("[data-company-edit]")) return companyStartEdit();
+  if (ev.target.closest("[data-company-cancel]")) { companyStopEdit(true); return obRerender(); }
   const tab = ev.target.closest("[data-company-tab]");
   if (!tab) return;
+  companyStopEdit(true); // leaving a section drops unsaved edits
   companyTab = Number(tab.dataset.companyTab);
   ob.teamView = "list";
   ob.errors = {};
@@ -5627,6 +5807,7 @@ document.addEventListener("click", (ev) => {
 document.addEventListener("submit", (ev) => {
   if (ev.target.id !== "companyForm") return;
   ev.preventDefault();
+  companyStopEdit(false); // keep the edits, back to the read-only view
   obRerender(); // refreshes the header (name, website, nature)
   toast("Changes saved");
 });
@@ -5684,7 +5865,7 @@ function route() {
   } else if (page === "company") {
     if (!isAdmin()) return location.replace("#/events");
     ob.teamView = "list";
-    ob.errors = {};
+    companyStopEdit(true); // always opens read-only
     app.innerHTML = renderCompany();
   } else if (page === "register" && event) {
     activeTab = tabOf(event);
