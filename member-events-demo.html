@@ -2356,8 +2356,9 @@ function renderEvents(tab) {
 
   // Live & Upcoming: Collective intelligence card on top (same card as the admin dashboard, wrapped in
   // .exec-dashboard for its theme), with events + Collaboration below it.
+  // Members get the same page without Collective intelligence (admins only)
   const withCI = tab === "current";
-  const ci = withCI ? `
+  const ci = withCI && isAdmin() ? `
   <div class="exec-dashboard ex-embed mt-3 md:mt-4">${exCollective(null, true)}</div>
   ${pvMorePill(list.length)}` : "";
 
@@ -2498,7 +2499,7 @@ function renderEventSheet(e) {
         <div class="px-5 md:px-6 py-5 flex flex-col gap-6">
           ${actions}
           ${info.impact?.length ? exSheetFdcImpact(info.impact) : ""}
-          ${info.ci?.length ? exSheetCollective(info, evSheet.ciPage, "data-ev-ci") : ""}
+          ${info.ci?.length && isAdmin() ? exSheetCollective(info, evSheet.ciPage, "data-ev-ci") : ""}
         </div>
       </div>
     </aside>
@@ -4136,7 +4137,7 @@ function exSheet(o, data) {
   // ("FDC & this event" removed: it repeated Impact on FDC. exSheetFdcLink is kept above, unused, for rollback.)
   const summary = e.done ? `
     ${fdc?.impact?.length ? exSheetFdcImpact(fdc.impact) : goalList}
-    ${e.ci?.length ? exSheetCollective(e) : ""}`
+    ${e.ci?.length && isAdmin() ? exSheetCollective(e) : ""}`
     : goalList;
 
   return `
@@ -5881,6 +5882,8 @@ function route() {
   let landing = false; // events page (Live & Upcoming / Past): gets the tinted canvas
   // The Dashboard has been taken out: old #/dashboard links land on Events > Live & Upcoming
   if (page === "dashboard") return location.replace("#/events");
+  // Collective intelligence pages are admin only
+  if ((page === "insights") && !isAdmin()) return location.replace("#/events");
   if (page === "insights") {
     // Top 10 Collective intelligence, from the slider's "View more"
     landing = true;
@@ -5956,7 +5959,7 @@ function route() {
   if (page === "onboarding") document.getElementById("crumb").textContent = "Company onboarding";
   if (page === "company") document.getElementById("crumb").textContent = "Manage Company";
   if (page === "insights") document.getElementById("crumb").textContent = "Collective Intelligence / Top 10";
-  if (page === "collabs") document.getElementById("crumb").textContent = "Collective Intelligence / Collaboration";
+  if (page === "collabs") document.getElementById("crumb").textContent = isAdmin() ? "Collective Intelligence / Collaboration" : "Events / Collaboration";
   if (page === "dashboard") document.getElementById("crumb").textContent = "Dashboard";
   app.scrollTop = 0;
   navFollowScroll();
@@ -6004,7 +6007,7 @@ function renderNav() {
   document.getElementById("drawerNav").innerHTML = navHTML();
   // Main page: the Collective Intelligence card on top, Practices + Collaboration below. The sub-bar names the page,
   // so the card itself carries no title here.
-  const home = "Collective Intelligence";
+  const home = isAdmin() ? "Collective Intelligence" : "Events"; // members don't see Collective intelligence
   document.getElementById("crumb").textContent = activeTab === DEFAULT_TAB ? home : `${home} / ${TABS[activeTab].heading}`;
 }
 
@@ -6050,12 +6053,6 @@ document.addEventListener("click", (ev) => {
   if (ev.target.closest("[data-roles-toggle]")) { rolesOpen = !rolesOpen; return renderMeMenu(true); }
   const pick = ev.target.closest("[data-switch-role]");
   if (pick) {
-    // Member view isn't ready yet: show the coming soon toast and stay on the current role
-    if (pick.dataset.switchRole === "member" && role !== "member") {
-      rolesOpen = false;
-      renderMeMenu(false);
-      return toast("Member view is coming soon");
-    }
     if (pick.dataset.switchRole !== role) return switchRole(pick.dataset.switchRole);
     rolesOpen = false;
     return renderMeMenu(true);
