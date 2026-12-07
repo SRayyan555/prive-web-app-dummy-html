@@ -223,6 +223,26 @@
     /* cover + small thumbs */
     .fo-cover{position:relative;width:100%;aspect-ratio:16/7;max-height:320px;border-radius:14px;overflow:hidden;background:var(--hover);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 6%,transparent)}
     .fo-cover img,.fo-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+    /* Event page: portrait poster on the left, every detail beside it, Who's in the room below */
+    .fo-in.ev-wrap{max-width:none}
+    /* Description: three lines, then "See more" */
+    .ev-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+    .ev-desc.open{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+    .ev-more{margin-top:6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .ev-more:hover{color:var(--fg)}
+    .ev-top{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+    @media (min-width:900px){.ev-top{grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:40px}}
+    .ev-poster{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--hover);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 6%,transparent),0 18px 40px -24px rgba(28,25,23,.35)}
+    @media (max-width:899px){.ev-poster{max-width:360px;width:100%;margin:0 auto}}
+    @media (min-width:900px){.ev-poster{position:sticky;top:16px}}
+    /* the whole photo is shown (contain); a blurred copy fills any space around it */
+    .ev-poster .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(22px) saturate(1.1);opacity:.55;transform:scale(1.05)}
+    .ev-poster .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .ev-info{min-width:0}
+    .ev-side{display:grid;grid-template-columns:minmax(0,1fr);gap:0 20px}
+    @media (min-width:1180px){.ev-side.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+    .ev-people{margin-top:48px;padding-top:32px;border-top:1px solid var(--border);scroll-margin-top:16px}
     .fo-th{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;flex:none;background:var(--hover)}
 
     /* people list rows (Folio's sidebar .row / .hc-row) */
@@ -4339,10 +4359,15 @@ function renderRoom(e, from = "notes") {
   const back = from === "notes"
     ? { href: backHref(`#/smart-notes/${e.id}`), label: "Back", crumb: `<a href="#/smart-notes/${e.id}">Smart Notes</a>` }
     : { href: backHref(`#/events?tab=${tabOf(e)}`), label: "Back", crumb: `<a href="#/events?tab=${tabOf(e)}">Events</a>` };
+  // Past events: no venue / date / time and no registrations toggle, only what's still useful
+  const past = isPast(e);
+  const showAdmin = isAdmin() && !past;
   const fields = [
+    ...(past ? [] : [
     { label: "Venue", icon: FI.pin, value: esc(e.venue) },
     { label: "Date", icon: FI.date, value: esc(dateRange(e)) },
     { label: "Time", icon: FI.time, value: esc(timeRange(e)) },
+    ]),
     { label: "Speaker", icon: FI.mic, value: `<span style="display:flex;align-items:center;gap:10px">${face(e.speaker.img, e.speaker.name, "w-[28px] h-[28px] text-[11px]")}<span style="min-width:0"><b style="font-weight:600">${esc(e.speaker.name)}</b> <span style="color:var(--muted)">· ${esc(e.speaker.about)}</span></span></span>` },
   ];
 
@@ -4357,44 +4382,52 @@ function renderRoom(e, from = "notes") {
     })}
 
     <div class="fo-scroll" id="roomScroll">
-      <div class="fo-in wide">
-        <!-- ===== Event details (top) ===== -->
-        <div class="fo-cover" style="aspect-ratio:16/6;max-height:300px">
-          <img src="${e.image}" alt="" onerror="this.src='../public/logo/no-image.svg';this.style.objectFit='contain';this.style.padding='48px';this.style.opacity='.5'" />
+      <div class="fo-in ev-wrap">
+        <!-- ===== Event details (top): portrait poster beside everything else ===== -->
+        <div class="ev-top">
+        <div class="ev-poster">
+          <img class="bg" src="${e.image}" alt="" aria-hidden="true" onerror="this.remove()" />
+          <img class="ph" src="${e.image}" alt="${esc(e.speaker?.name || e.name)}" onerror="this.previousElementSibling?.remove();this.src='../public/logo/no-image.svg';this.style.padding='48px';this.style.opacity='.5'" />
         </div>
 
-        <div class="fo-hd" style="margin-top:24px">
+        <div class="ev-info">
+        <div class="fo-hd">
           <div>
             <h1 class="fo-h1 xl">${esc(e.name)}</h1>
-            <p class="fo-sub">${esc(whenText(e))} · ${esc(e.venue)}</p>
+            ${past ? "" : `<p class="fo-sub">${esc(whenText(e))} · ${esc(e.venue)}</p>`}
           </div>
           ${foTag(e)}
         </div>
 
-        <p class="fo-p" style="margin-top:16px">${esc(e.description)}</p>
+        <p id="evDesc" class="fo-p ev-desc" style="margin-top:16px">${esc(e.description)}</p>
+        <button type="button" id="evMore" class="ev-more" hidden aria-controls="evDesc" aria-expanded="false"
+          onclick="const d=document.getElementById('evDesc'),o=d.classList.toggle('open');this.textContent=o?'See less':'See more';this.setAttribute('aria-expanded',o)">See more</button>
 
         <div class="fo-acts" style="margin-top:22px">
           <a href="#/smart-notes/${e.id}" class="fo-b pri">${FI.notes} Take notes</a>
           <button type="button" class="fo-b" onclick="document.getElementById('people').scrollIntoView({behavior:'smooth',block:'start'})">${FI.people} Who's in the room <span style="color:var(--muted2);font-weight:500">${ATTENDEES.length}</span></button>
         </div>
 
-        <div class="grid grid-cols-1 ${e.note || isAdmin() ? "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" : ""} gap-x-5">
+        <div class="ev-side ${e.note || showAdmin ? "two" : ""}">
           <section class="fo-sec">
-            <h2>Details</h2>
+            <h2>${past ? "Speaker" : "Details"}</h2>
             <div class="fo-card">
-              ${fields.map((f) => `
+              ${fields.map((f) => past
+                // Past: the section is already titled "Speaker", so just the person
+                ? `<div class="fo-f"><span class="v">${f.value}</span></div>`
+                : `
               <div class="fo-f"><span class="l">${f.icon}<span>${f.label}</span></span><span class="v">${f.value}</span></div>`).join("")}
             </div>
           </section>
 
-          ${e.note || isAdmin() ? `
+          ${e.note || showAdmin ? `
           <div>
             ${e.note ? `
             <section class="fo-sec">
               <h2>Additional note</h2>
               <div class="fo-box fo-md-p" style="color:var(--muted);font-size:13.5px">${esc(e.note)}</div>
             </section>` : ""}
-            ${isAdmin() ? `
+            ${showAdmin ? `
             <section class="fo-sec">
               <h2>Admin</h2>
               <div class="fo-card">
@@ -4410,9 +4443,11 @@ function renderRoom(e, from = "notes") {
             </section>` : ""}
           </div>` : ""}
         </div>
+        </div><!-- /ev-info -->
+        </div><!-- /ev-top -->
 
         <!-- ===== Who's in the room (scroll down) ===== -->
-        <section id="people" class="fo-sec" style="margin-top:44px;scroll-margin-top:16px">
+        <section id="people" class="fo-sec ev-people">
           <div class="fo-hd" style="align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:12px">
             <div style="min-width:200px">
               <h2 style="font-family:var(--pv-serif);font-size:26px;font-weight:400;color:var(--fg);margin:0">Who's in the room <span style="font-size:15px;font-weight:600;color:var(--muted2);font-variant-numeric:tabular-nums">${ATTENDEES.length}</span></h2>
@@ -4430,7 +4465,16 @@ function renderRoom(e, from = "notes") {
   </div>`;
 }
 
+// "See more" only when the description is actually cut off at three lines
+function evDescFit() {
+  const d = document.getElementById("evDesc"), b = document.getElementById("evMore");
+  if (!d || !b || d.classList.contains("open")) return;
+  b.hidden = d.scrollHeight <= d.clientHeight + 1;
+}
+addEventListener("resize", evDescFit);
+
 function renderRoomList() {
+  requestAnimationFrame(evDescFit);
   const q = search.trim().toLowerCase();
   const list = ATTENDEES
     .map((a, i) => ({ ...a, i }))
