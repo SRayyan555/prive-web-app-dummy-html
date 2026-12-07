@@ -2453,6 +2453,8 @@ function renderEventSheet(e) {
   const actions = `<div class="flex flex-wrap items-center gap-2">
       <a href="#/takeaways/${e.id}" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-ex-primary text-white text-[13px] font-semibold shadow-[0_2px_8px_rgba(123,94,59,.25)] hover:bg-[#5E4629] transition-colors">${exIcon("users", 15, 2)}Team takeaways</a>
       <a href="#/smart-notes/${e.id}" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-ex-border bg-ex-surface text-ex-text text-[13px] font-semibold hover:bg-ex-subtle transition-colors">${exIcon("file-text", 15, 2)}Open Smart Notes</a>
+      <!-- Who's in the room: the event's own page (details + attendees) -->
+      <a href="#/events/${e.id}" aria-label="Who's in the room" title="Who's in the room" class="inline-grid place-items-center w-9 h-9 rounded-full border border-ex-border bg-ex-surface text-ex-text hover:bg-ex-subtle transition-colors">${exIcon("user-check", 16, 2)}</a>
     </div>`;
 
   return `
@@ -4320,17 +4322,6 @@ const foTop = ({ back, backLabel, crumbs, right = "" }) => `
     ${right}
   </header>`;
 
-// Admin only: Edit / Cancel / Delete (not wired up in this demo). The list must sit right after its button.
-const foAdminMenu = () => !isAdmin() ? "" : `
-  <div class="relative">
-    <button type="button" data-event-menu class="fo-tb" aria-label="Event options" title="Event options" aria-haspopup="menu">${FI.more}</button>
-    <div data-event-menu-list class="hidden fo-menu" role="menu">
-      <button type="button" data-demo="Editing events">Edit event</button>
-      <button type="button" data-demo="Cancelling events">Cancel event</button>
-      <button type="button" data-demo="Deleting events" class="danger">Delete event</button>
-    </div>
-  </div>`;
-
 /* ---------- Event details ---------- */
 
 // Event details and Who's in the room are one page: details on top, attendees below.
@@ -4362,8 +4353,7 @@ function renderRoom(e, from = "notes") {
       backLabel: back.label,
       crumbs: `${back.crumb}<i>/</i><b>${esc(e.name)}</b>`,
       right: `
-        <a href="#/smart-notes/${e.id}" class="fo-tb" aria-label="Smart Notes" title="Smart Notes">${FI.notes}</a>
-        ${foAdminMenu()}`,
+        <a href="#/smart-notes/${e.id}" class="fo-tb" aria-label="Smart Notes" title="Smart Notes">${FI.notes}</a>`,
     })}
 
     <div class="fo-scroll" id="roomScroll">
@@ -6036,13 +6026,6 @@ document.addEventListener("click", (ev) => {
     if (location.hash === home) return route();
     return (location.hash = home);
   }
-
-  // Admin event menu (three dots)
-  const evMenu = ev.target.closest("[data-event-menu]");
-  document.querySelectorAll("[data-event-menu-list]").forEach((m) => {
-    if (!evMenu || m.previousElementSibling !== evMenu) m.classList.add("hidden");
-  });
-  if (evMenu) return evMenu.nextElementSibling.classList.toggle("hidden");
 
   const demo = ev.target.closest("[data-demo]");
   if (demo) {
