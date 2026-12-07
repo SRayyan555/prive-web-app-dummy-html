@@ -658,7 +658,7 @@
     .fo-ob .ob-why .m{height:6px;border-radius:6px;background:#F1EAE2;overflow:hidden;margin:10px 0 6px}
     .fo-ob .ob-why .m span{display:block;height:100%;border-radius:6px;background:#C9A14A}
     .fo-ob .ob-why small{font-size:12px;color:#6F6A5F;font-variant-numeric:tabular-nums}
-    .fo-ob .fo-in{max-width:840px;padding:28px 36px 96px}
+    .fo-ob .fo-in{max-width:none;padding:28px 36px 96px}
     @media (max-width:640px){.fo-ob .fo-in{padding:16px 14px 96px}}
     .fo-ob .ob-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:12.5px;font-weight:600;color:var(--ob-pri)}
     .fo-ob .ob-bar{flex:1;height:6px;border-radius:6px;background:#F1EAE2;overflow:hidden}
@@ -5032,12 +5032,12 @@ const CAT_TONE = {
   Technology: "bg-[#F4F1EE] text-[#2C2E29]",
 };
 const TEAM_SEED = [
-  { first: "Rajesh", last: "Kulkarni", designation: "Managing Director", mobile: "9876543210", email: "rajesh@sahyadripolymers.in", dob: "1980-04-02", category: "Sales" },
-  { first: "Vikram", last: "Joshi", designation: "CFO", mobile: "6596543210", email: "vikram@sahyadripolymers.in", dob: "1995-11-04", category: "Finance" },
-  { first: "Sneha", last: "Patil", designation: "Head of Operations", mobile: "9822014567", email: "sneha@sahyadripolymers.in", dob: "1987-07-19", category: "Operations" },
-  { first: "Aditya", last: "Deshpande", designation: "Marketing Manager", mobile: "9930125874", email: "aditya@sahyadripolymers.in", dob: "1991-01-23", category: "Marketing" },
-  { first: "Priya", last: "Nair", designation: "HR Lead", mobile: "9769341205", email: "priya@sahyadripolymers.in", dob: "1989-09-08", category: "HR" },
-  { first: "Karthik", last: "Iyer", designation: "CTO", mobile: "9820456713", email: "karthik@sahyadripolymers.in", dob: "1984-03-30", category: "Technology" },
+  { first: "Rajesh", last: "Kulkarni", designation: "Managing Director", mobile: "9876543210", email: "rajesh@fdcindia.com", dob: "1980-04-02", category: "Sales" },
+  { first: "Vikram", last: "Joshi", designation: "CFO", mobile: "6596543210", email: "vikram@fdcindia.com", dob: "1995-11-04", category: "Finance" },
+  { first: "Sneha", last: "Patil", designation: "Head of Operations", mobile: "9822014567", email: "sneha@fdcindia.com", dob: "1987-07-19", category: "Operations" },
+  { first: "Aditya", last: "Deshpande", designation: "Marketing Manager", mobile: "9930125874", email: "aditya@fdcindia.com", dob: "1991-01-23", category: "Marketing" },
+  { first: "Priya", last: "Nair", designation: "HR Lead", mobile: "9769341205", email: "priya@fdcindia.com", dob: "1989-09-08", category: "HR" },
+  { first: "Karthik", last: "Iyer", designation: "CTO", mobile: "9820456713", email: "karthik@fdcindia.com", dob: "1984-03-30", category: "Technology" },
 ];
 const blankEmp = () => ({ first: "", last: "", mobile: "", email: "", designation: "", dob: "", category: "" });
 const fmtDob = (d) => {
@@ -5051,7 +5051,7 @@ const SOLID_BTN = "fo-b pri";
 
 // Import CSV + Add employee, top-right of the step
 const teamActions = () => `
-  <div style="display:flex;align-items:center;gap:8px" class="w-full sm:w-auto">
+  <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 1 auto;margin-left:auto" class="w-full sm:w-auto">
     <label class="fo-b flex-1 sm:flex-none" style="cursor:pointer" title="Columns: first name, last name, mobile, email, designation, date of birth, category">
       <svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Z"/><path d="M14 3v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
       Import CSV
